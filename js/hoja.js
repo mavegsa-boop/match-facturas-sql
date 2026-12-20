@@ -4,7 +4,7 @@ window.Hoja = (() => {
   const url = () => window.CONFIG.urlAppsScript;
 
   async function get(accion) {
-    const r = await fetch(`${url()}?accion=${encodeURIComponent(accion)}`);
+    const r = await fetch(`${url()}?accion=${encodeURIComponent(accion)}&k=${encodeURIComponent(window.CONFIG.claveAccesoPagina)}`);
     const j = await r.json();
     if (!j.ok) throw new Error(j.error || "Error en Apps Script");
     return j;
@@ -14,7 +14,7 @@ window.Hoja = (() => {
     const r = await fetch(url(), {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(cuerpo)
+      body: JSON.stringify({ ...cuerpo, k: window.CONFIG.claveAccesoPagina })
     });
     const j = await r.json();
     if (!j.ok) throw new Error(j.error || "Error en Apps Script");
