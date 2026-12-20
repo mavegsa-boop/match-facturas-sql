@@ -3,6 +3,6 @@
 // y la página solo recibe un token temporal.
 window.CONFIG = {
   // URL de la web app del Apps Script (Implementar > Nueva implementación > Aplicación web).
-  urlAppsScript: "PEGA_AQUI_LA_URL_DE_LA_WEB_APP",
+  urlAppsScript: "https://script.google.com/macros/s/AKfycbwFbAR6kZZ4N_oqAcMl4NPD8zsgcwHrLQRLvvUzq1C7QWxsZ0-OFU67Bt0xE9Uzg8MN/exec",
   canal: "sql-consultas"
 };
