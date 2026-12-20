@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Match de facturas</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="barra">
+    <h1>Match de facturas</h1>
+    <span id="estado-conexion" class="chip">Conectando…</span>
+    <button id="btn-registrar" class="btn btn-primario">Registrar</button>
+  </header>
+
+  <main>
+    <table class="tabla">
+      <thead>
+        <tr><th>Factura</th><th>Fecha de registro</th><th>Resultado</th><th></th></tr>
+      </thead>
+      <tbody id="filas"><tr><td colspan="4" class="vacio">Cargando…</td></tr></tbody>
+    </table>
+  </main>
+
+  <aside id="lateral" class="lateral" aria-hidden="true">
+    <div class="lateral-cab">
+      <h2 id="lateral-titulo">Resultado</h2>
+      <button id="btn-cerrar-lateral" class="btn-x" aria-label="Cerrar">×</button>
+    </div>
+    <div id="lateral-cuerpo"></div>
+  </aside>
+
+  <dialog id="popup-registrar">
+    <form id="form-registrar" method="dialog">
+      <h2>Registrar factura</h2>
+      <label for="campo-factura">Factura</label>
+      <input id="campo-factura" name="factura" required autocomplete="off" placeholder="Ej. F001-12345">
+      <div class="acciones">
+        <button type="button" id="btn-cancelar" class="btn">Cancelar</button>
+        <button type="submit" class="btn btn-primario">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="https://cdn.ably.com/lib/ably.min-2.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/hoja.js"></script>
+  <script src="js/canal.js"></script>
+  <script src="js/lateral.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
